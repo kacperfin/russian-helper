@@ -1,16 +1,8 @@
-from config import WORD_TABLE_NAME, TRANSLATION_TABLE_NAME, get_sqlite_connection
-
-sql = f'''
-DROP TABLE IF EXISTS {TRANSLATION_TABLE_NAME};
-DROP TABLE IF EXISTS {WORD_TABLE_NAME};
-'''
-
-def delete_tables(conn, sql):
-    conn.executescript(sql)
+from database import engine
+from models import Base
 
 def main():
-    with get_sqlite_connection() as conn:
-        delete_tables(conn, sql)
+    Base.metadata.drop_all(bind=engine)
 
 if __name__ == '__main__':
     main()
